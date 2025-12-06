@@ -16,7 +16,7 @@ Celkový čas vývoja (priližne): _____ hodín
 
 ## 2. Zbierka Promptov
 
-Prompt #1: Overenie moznosti dokumentovania
+1. : Overenie moznosti dokumentovania
 Nástroj: Claude Code  
 Kontext: Dokumentacia   
 Prompt:  
@@ -28,11 +28,16 @@ Výsledok:
 Poznámky / Learnings:  
 [Prečo fungoval / nefungoval? Čo by si urobil inak?]  
 
+2. Naklonovanie repa vytvorenie wiki stranky a prvy commit
 
+Nástroj: Claude Code  
+Kontext: Dokumentacia   
+Promt:   
+`ok, let's give it a try.. here is the github repor url: https://github.com/mdelincakcrif/OrderProcessingSystem.git start new page called Promts and from now on log every promt we do including this one, I need to log promt text, time of promt execution and you can add small description what you did executing promt`
 
-
-
-
+Výsledok:
+⭐⭐⭐⭐ Dobré, potreboval malé úpravy - v preview toho co ide robit chcel pridavat timestamp k promtom cize som ho poopravil promtom
+`Almost perfect, just don§t include timestamp when the promt was executed but add duration how lon it took to execute the promt`  
 
 
 
@@ -43,7 +48,6 @@ Poznámky / Learnings:
 ⭐⭐⭐ OK, potreboval viac úprav  
 ⭐⭐ Slabé, musel som veľa prepísať  
 ❌ Nefungoval, musel som celé prepísať  
-
 
 
 
