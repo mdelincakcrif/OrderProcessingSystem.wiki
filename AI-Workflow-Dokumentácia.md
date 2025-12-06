@@ -16,28 +16,69 @@ Celkový čas vývoja (priližne): _____ hodín
 
 ## 2. Zbierka Promptov
 
-1. : Overenie moznosti dokumentovania
-Nástroj: Claude Code  
-Kontext: Dokumentacia   
+### 1. Uvodny init na vytvorenie CLAUDE.md 
+Nástroj: **Claude Code**  
+Kontext: **Dokumentacia**  
 Prompt:  
-`are you able to write for example every promt I ask you to do to the github repository wiki page?`  
+```
+/init
+```  
+Výsledok:  
+✅ Fungoval perfektne, vytvoril CLAUDE.MD a popisal tam vsetko co o projekte zistil
+
+
+### 2. Overenie moznosti dokumentovania
+Nástroj: **Claude Code**  
+Kontext: **Dokumentacia**  
+Prompt:  
+```
+are you able to write for example every promt I ask you to do to the github repository wiki page?
+```  
 
 Výsledok:  
 ✅ Fungoval perfektne, vypisal co vsetko treba a ze to rad spravi sam potrebuje len repo URL
+ 
 
-Poznámky / Learnings:  
-[Prečo fungoval / nefungoval? Čo by si urobil inak?]  
+### 3. Naklonovanie repa vytvorenie wiki stranky
 
-2. Naklonovanie repa vytvorenie wiki stranky a prvy commit
-
-Nástroj: Claude Code  
-Kontext: Dokumentacia   
+Nástroj: **Claude Code**   
+Kontext: **Dokumentacia**  
 Promt:   
-`ok, let's give it a try.. here is the github repor url: https://github.com/mdelincakcrif/OrderProcessingSystem.git start new page called Promts and from now on log every promt we do including this one, I need to log promt text, time of promt execution and you can add small description what you did executing promt`
+```
+ok, let's give it a try.. here is the github repor url: https://github.com/mdelincakcrif/OrderProcessingSystem.git start new page called Promts and from now on log every promt we do including this one, I need to log promt text, time of promt execution and you can add small description what you did executing promt
+```
 
 Výsledok:
 ⭐⭐⭐⭐ Dobré, potreboval malé úpravy - v preview toho co ide robit chcel pridavat timestamp k promtom cize som ho poopravil promtom
-`Almost perfect, just don§t include timestamp when the promt was executed but add duration how lon it took to execute the promt`  
+```
+Almost perfect, just don§t include timestamp when the promt was executed but add duration how lon it took to execute the promt
+```
+zamerne nechavam aj preklepy ktore som spravil :-) to preslo vsetko super a zalogoval prve tri promty    
+
+Learnings:    
+Treba pisat promty viac deskriptivne a limitovat moznost vylozit si ho inak, mnou zadana formulacia time of promt bola velmi nestastna.
+
+
+
+
+
+
+### 4. Prvy commit kodu
+Nástroj: **Claude Code**  
+Kontext: **CI/CD**  
+Prompt:  
+```
+now try to do initial commit of the solution with WebApi project
+```  
+
+Výsledok:  
+✅ Fungoval perfektne, najskor vypisal chybu ze repo nie je zladene a ze potrebuje pull to som mu povolil a vsetko dalej zbehlo super
+
+Learnings:   
+Generovana commit message obsahuje na mna az moc textu, teraz to necham tak za ucelom ucenia ale v praxi by som ho instruoval v CLAUDE.md ze ma pisat jednovetove commit message
+
+
+
 
 
 
@@ -50,8 +91,8 @@ Výsledok:
 ❌ Nefungoval, musel som celé prepísať  
 
 
-
-
+Poznámky / Learnings:  
+[Prečo fungoval / nefungoval? Čo by si urobil inak?]  
 
 
 
