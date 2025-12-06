@@ -48,7 +48,7 @@ Promt:
 ok, let's give it a try.. here is the github repor url: https://github.com/mdelincakcrif/OrderProcessingSystem.git start new page called Promts and from now on log every promt we do including this one, I need to log promt text, time of promt execution and you can add small description what you did executing promt
 ```
 
-Výsledok:
+Výsledok:  
 ⭐⭐⭐⭐ Dobré, potreboval malé úpravy - v preview toho co ide robit chcel pridavat timestamp k promtom cize som ho poopravil promtom
 ```
 Almost perfect, just don§t include timestamp when the promt was executed but add duration how lon it took to execute the promt
@@ -100,19 +100,23 @@ Poznámky / Learnings:
 
 
 ## 3. Problémy a Riešenia
-💡 Tip: Problémy sú cenné! Ukazujú ako riešiš problémy s AI.  
-Problém #1: _________________________________  
+
+### Problém #1: 
 Čo sa stalo:  
-[Detailný popis problému - čo nefungovalo? Aká bola chyba?]  
-Prečo to vzniklo:  
-[Tvoja analýza - prečo AI toto vygeneroval? Čo bolo v prompte zlé?]  
-Ako som to vyriešil:  
-priloha-c-sablona.md 2025-11-19  
-3 / 6  
-[Krok za krokom - čo si urobil? Upravil prompt? Prepísal kód? Použil iný nástroj?]  
-Čo som sa naučil:  
-[Konkrétny learning pre budúcnosť - čo budeš robiť inak?]  
-Screenshot / Kód: Priložený  
+Pri prvom vykonani generate-prp zacal po vygenerovani filu rovno implementovat riesenie a file mi vobec nevygeneroval
+    
+Prečo to vzniklo:    
+Uprimne som si neni isty a zrejme som mu aj naslepo odklepol ano ked sa ma pytal co dalej   
+
+Ako som to vyriešil:    
+Dalsim promtom kde som mu povedal ze som nechcel implementaciu ale len vygenerovat prp file a nech mi ho teda vygeneruje, na kodove zmeny som spravil rollback nakolko som to chcel skusit znova ci to spravi opat  
+
+Čo som sa naučil:    
+Pozornejsie citat co sa ma pyta a pocitat s tym ze nie vzdy spravi to co by sa od neho cakalo aj ked to je napisane relativne jasne :-)
+
+V konzole uz toho bolo privela tak nemam screenshoty od zaciatku ale asi niekde tu sa to stalo:
+<img width="1499" height="602" alt="001" src="https://github.com/user-attachments/assets/afec5c57-5e8e-4050-977e-3010b4bb1f8a" />
+
 
 
 4. Kľúčové Poznatky
