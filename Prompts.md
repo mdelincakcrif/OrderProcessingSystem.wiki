@@ -293,4 +293,39 @@ Add an admin user to the seed data for easy testing and administration
 
 ---
 
+## Prompt #9
+**Duration:** ~10 minutes
+**Timestamp:** 2025-12-07
+**Prompt:**
+```
+The unit tests are not working and anyway I don't like them. Rewrite the tests. Don't test the endpoints as there is no logic test handlers and assert results of handle method.
+```
+
+**What was done:**
+- Removed all endpoint-based integration tests (5 files)
+- Removed WebApplicationFactory test fixture
+- Created new handler-focused unit tests:
+  - **LoginHandlerTests** (3 tests) - Tests authentication logic with valid/invalid credentials
+  - **CreateUserHandlerTests** (3 tests) - Tests user creation, duplicate email validation, password hashing
+  - **GetUserHandlerTests** (2 tests) - Tests retrieving user by ID, not found scenarios
+  - **UpdateUserHandlerTests** (3 tests) - Tests user updates, duplicate email check
+  - **DeleteUserHandlerTests** (2 tests) - Tests user deletion
+  - **GetAllUsersHandlerTests** (2 tests) - Tests querying all users
+  - **CreateProductHandlerTests** (3 tests) - Tests product creation with various price/stock values
+  - **CreateOrderHandlerTests** (3 tests) - Tests order creation, total calculation, invalid product validation
+- Created InMemoryDbHelper utility for test database setup
+- All tests now directly test handler logic using in-memory database
+- Fixed CreateOrderItemRequest type reference
+- Verified all tests pass successfully
+
+**Results:**
+- ✅ All 21 handler tests passing
+- ✅ Tests now focus on business logic in handlers
+- ✅ No HTTP client or endpoint testing
+- ✅ Clean separation: each handler has dedicated test class
+- ✅ Tests verify database state changes directly
+- ✅ Password hashing, validation, and calculation logic thoroughly tested
+
+---
+
 *This log will be automatically updated with each new prompt.*
