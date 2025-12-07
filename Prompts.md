@@ -429,4 +429,67 @@ push it as well
 
 ---
 
+## Prompt #13
+**Duration:** ~8 minutes
+**Timestamp:** 2025-12-07
+**Prompt:**
+```
+/generate-prp INITIAL.md
+```
+
+**What was done:**
+- Read INITIAL.md feature requirements for event-driven order processing with RabbitMQ
+- Explored existing codebase patterns:
+  - CreateOrderHandler.cs implementation
+  - InMemoryDbHelper testing pattern
+  - Handler test examples (CreateUserHandlerTests.cs)
+- Researched external documentation and best practices (2025):
+  - **MassTransit 8.5.2** with RabbitMQ integration
+  - IHostedService/BackgroundService for recurring jobs
+  - IConsumer<T> event-driven architecture patterns
+  - Web searches returned 30+ relevant documentation sources
+- Generated comprehensive PRP saved to `PRPs/event-driven-order-processing.md`
+- PRP includes:
+  - **Executive Summary** with 8.5/10 confidence score
+  - **Project Structure** showing 21 new files to create
+  - **10 Implementation Phases** with specific validation gates:
+    1. RabbitMQ Infrastructure (Docker)
+    2. MassTransit Setup
+    3. Event Messages (3 events)
+    4. Order Event Publishing
+    5. Order Processing Consumer
+    6. Notifications Module (new DB table)
+    7. Notification Consumers
+    8. Background Job for Order Expiration
+    9. Integration Testing
+    10. Documentation & Cleanup
+  - **Complete Code Patterns** for:
+    - Event messages (OrderCreatedEvent, OrderCompletedEvent, OrderExpiredEvent)
+    - Event publishing in CreateOrderHandler
+    - Event consumers (OrderCreatedConsumer with 50% success simulation)
+    - Notification entities and configurations
+    - Background service (OrderExpirationJob running every 60s)
+  - **Configuration Updates**:
+    - docker-compose.yml (add RabbitMQ with management UI)
+    - appsettings.json (RabbitMQ connection settings)
+    - Program.cs (MassTransit registration, consumer discovery, background job)
+  - **Testing Strategy** with NSubstitute mocking examples for:
+    - Consumer tests (OrderCreatedConsumerTests)
+    - Notification consumer tests
+    - Background job tests (with time-based assertions)
+  - **Documentation resources** including 12+ 2025 tutorials and official docs
+  - **Quality assessment** with risks identified and mitigation strategies
+  - **Critical files list** (10 most important for implementation)
+
+**Results:**
+- ✅ Comprehensive 850+ line PRP created
+- ✅ All necessary context for one-pass AI implementation included
+- ✅ External research integrated (MassTransit, RabbitMQ, BackgroundService docs)
+- ✅ Code patterns follow existing codebase conventions
+- ✅ Validation gates at each phase ensure incremental success
+- ✅ Confidence score 8.5/10 (high quality, production-ready approach)
+- ⚠️ Forgot to log prompt initially (corrected after user reminder)
+
+---
+
 *This log will be automatically updated with each new prompt.*
