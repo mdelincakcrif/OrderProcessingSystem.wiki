@@ -601,4 +601,104 @@ push it as well
 
 ---
 
+## Prompt #15
+**Duration:** ~10 minutes
+**Timestamp:** 2025-12-07
+**Prompt:**
+```
+The background service was ment to be in separated project Worker.csproj.. please move the related logic, update namespaces and also create a test project Worker.Tests.csproj in tests folder and move all worker related tests there..
+```
+
+**What was done:**
+- **Created Worker.csproj** - New Worker Service project targeting .NET 10.0
+  - Used `dotnet new worker` template
+  - Added NuGet packages:
+    - Microsoft.Extensions.Hosting 10.0.0
+    - Npgsql.EntityFrameworkCore.PostgreSQL 10.0.0
+    - MassTransit 8.5.2
+    - MassTransit.RabbitMQ 8.5.2
+  - Added project reference to WebApi.csproj
+
+- **Moved OrderExpirationJob** from WebApi/Jobs/ to Worker/Jobs/
+  - Updated namespace from `WebApi.Jobs` to `Worker.Jobs`
+  - All logic remains identical (expires Processing orders >10 minutes old)
+  - Deleted default Worker.cs file
+
+- **Created Worker/Program.cs**
+  - Configured DbContext with PostgreSQL connection
+  - Configured MassTransit with RabbitMQ transport
+  - Registered OrderExpirationJob as hosted service
+  - Used IServiceScopeFactory pattern for scoped dependencies
+
+- **Created Worker/appsettings.json**
+  - Added ConnectionStrings section (PostgreSQL on port 5433)
+  - Added RabbitMqSettings section (localhost:5672, guest credentials)
+  - Added logging configuration for MassTransit and EF Core
+
+- **Created Tests/Worker.Tests** - New xUnit test project
+  - Used `dotnet new xunit` template
+  - Added NuGet packages:
+    - xunit 2.9.3
+    - xunit.runner.visualstudio 3.1.4
+    - Microsoft.NET.Test.Sdk 17.14.1
+    - FluentAssertions 6.12.2
+    - NSubstitute 5.3.0
+    - Microsoft.EntityFrameworkCore.InMemory 10.0.0
+  - Added project reference to Worker.csproj
+
+- **Created Worker.Tests/TestHelpers/InMemoryDbHelper.cs**
+  - Utility for creating in-memory database instances
+  - Uses unique GUID for each test database
+
+- **Moved OrderExpirationJobTests** from WebApi.Tests to Worker.Tests
+  - Updated namespace from `WebApi.Tests` to `Worker.Tests`
+  - Updated using statement from `WebApi.Jobs` to `Worker.Jobs`
+  - Updated using statement from `WebApi.Tests.TestHelpers` to `Worker.Tests.TestHelpers`
+  - Deleted old test file from WebApi.Tests
+
+- **Cleaned up WebApi project**
+  - Removed `using WebApi.Jobs;` from Program.cs
+  - Removed `AddHostedService<OrderExpirationJob>()` registration
+  - Deleted WebApi/Jobs/ folder entirely
+
+- **Build and Test Verification**
+  - Built Worker.csproj: ✅ Success (0 warnings, 0 errors)
+  - Built Worker.Tests.csproj: ✅ Success (0 warnings, 0 errors)
+  - Built entire solution: ✅ Success (0 warnings, 0 errors)
+  - Ran WebApi.Tests: ✅ 28 tests passed
+  - Ran Worker.Tests: ✅ 3 tests passed (2 OrderExpirationJob + 1 reflection test)
+
+**Results:**
+- ✅ Worker project successfully separated from WebApi
+- ✅ OrderExpirationJob moved with namespace updates
+- ✅ Worker.Tests project created with proper test organization
+- ✅ All 31 tests passing (28 WebApi + 3 Worker)
+- ✅ Clean separation of concerns: WebApi for HTTP, Worker for background jobs
+- ✅ Both projects share WebApi entities via project reference
+- ✅ No code duplication - proper project dependency structure
+- ✅ **REMINDER TO CLAUDE**: ALWAYS log prompts to wiki per CLAUDE.md - added this note so future instances don't forget!
+
+**Project Structure:**
+```
+OrderProcessingSystem/
+├── Worker/                          # NEW - Background services
+│   ├── Jobs/
+│   │   └── OrderExpirationJob.cs
+│   ├── Program.cs
+│   ├── appsettings.json
+│   └── Worker.csproj
+├── Tests/
+│   ├── WebApi.Tests/               # 28 tests (handlers, consumers)
+│   └── Worker.Tests/               # NEW - 3 tests (background jobs)
+│       ├── TestHelpers/
+│       │   └── InMemoryDbHelper.cs
+│       ├── OrderExpirationJobTests.cs
+│       └── Worker.Tests.csproj
+└── WebApi/                         # API project (cleaned)
+    └── Program.cs                  # No more background jobs
+```
+
+---
+
 *This log will be automatically updated with each new prompt.*
+*REMINDER: Per CLAUDE.md requirements, EVERY prompt must be logged to this file after completion!*
