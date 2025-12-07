@@ -377,4 +377,56 @@ push it as well
 
 ---
 
+## Prompt #12
+**Duration:** ~2 minutes
+**Timestamp:** 2025-12-07
+**Prompt:**
+```
+/enhance-initial
+```
+
+**What was done:**
+- Read current INITIAL.md file with feature requirements for RabbitMQ event handling and notifications
+- Analyzed existing codebase structure:
+  - Order entity and OrderStatus enum (Pending, Processing, Completed, Expired already exist)
+  - CreateOrderHandler implementation patterns
+  - Database context and entity configurations
+  - Program.cs service registration
+  - Docker compose file structure
+- Enhanced INITIAL.md with concrete codebase references:
+  - **EXAMPLES Section**: Added specific file paths and line numbers for:
+    - Order.cs, OrderStatus.cs, CreateOrderHandler.cs
+    - OrderProcessingDbContext.cs, OrderConfiguration.cs
+    - Program.cs, docker-compose.yml
+    - Testing patterns from CLAUDE.md
+  - **Vertical Slice Architecture patterns** for organizing:
+    - Events and EventHandlers under Orders module
+    - New Notifications module structure
+    - Background Jobs directory
+    - Common/EventBus infrastructure
+  - **Key Architectural Notes** covering:
+    - MediatR INotification and INotificationHandler<T> pattern
+    - Background jobs using IHostedService/BackgroundService
+    - Event bus abstraction with RabbitMQ
+    - UTC dates and GUID requirements
+  - **DOCUMENTATION Section**: Added external libraries (MassTransit.RabbitMQ, NSubstitute) and internal doc references
+  - **Specific Implementation Notes** for:
+    - Where to publish events in CreateOrderHandler (after line 61)
+    - Order status transitions (Pending → Processing → Completed/Expired)
+    - Notification entity structure
+    - Background job implementation with 60s polling
+    - Testing strategy with mocked IEventBus
+    - Migration commands and error handling patterns
+- Overwrote INITIAL.md with enhanced version containing all concrete codebase context
+
+**Results:**
+- ✅ INITIAL.md enhanced with 250+ lines of specific codebase references
+- ✅ All code references include exact file paths and line numbers
+- ✅ Vertical Slice Architecture patterns defined for new modules
+- ✅ Implementation notes point to exact locations where code needs to be added
+- ✅ File now ready for /generate-prp to create detailed implementation plan
+- ✅ Logged this prompt to wiki (after user reminder about CLAUDE.md requirement)
+
+---
+
 *This log will be automatically updated with each new prompt.*
