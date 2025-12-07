@@ -278,7 +278,7 @@ Add an admin user to the seed data for easy testing and administration
 - Modified `WebApi/Dal/OrderProcessingDbContext.cs` to add admin user to seed data:
   - Admin User ID: `00000000-0000-0000-0000-000000000001`
   - Email: `admin@example.com`
-  - Password: `password123` (BCrypt hashed)
+  - Password: `demo123$!` (BCrypt hashed)
   - Name: "Admin"
 - Created EF Core migration: `AddAdminUser`
 - Updated existing user passwords to use consistent BCrypt hash
