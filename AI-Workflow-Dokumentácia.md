@@ -266,7 +266,7 @@ V konzole uz toho bolo privela tak nemam screenshoty od zaciatku ale asi niekde 
 4. Nachystanie environmentu ako napr. rozbehanie DB a RabbitMq cez docker compose bolo uplne dokonale
 
 ### 4.2 Čo bolo náročné
-1.Ked som riesil problem so swaggrom, nevedel s tym pohnut a stale sa pokusal cosi vymyslat az robil vacsie a vacsie blbosti, vtedy som ho musel zastavit a skusit to debugnut po starom
+1. Ked som riesil problem so swaggrom, nevedel s tym pohnut a stale sa pokusal cosi vymyslat az robil vacsie a vacsie blbosti, vtedy som ho musel zastavit a skusit to debugnut po starom
 2. Aj ked som mu zadal nech vsetko loguje do wiki a navyse si to ulozil v claude.md aj tak na to zabudal a musel som mu dodatocnym promptom napisat nech to zaloguje. 
 
 ### 4.3 Best Practices ktoré som objavil  
