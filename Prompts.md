@@ -288,7 +288,7 @@ Add an admin user to the seed data for easy testing and administration
 **Results:**
 - ✅ Admin user added to database seed data
 - ✅ Migration created and applied successfully
-- ✅ Test credentials available: admin@example.com / password123
+- ✅ Test credentials available: admin@example.com / demo123$!
 - ✅ All three seed users (admin, john, jane) now use consistent password hashing
 
 ---
