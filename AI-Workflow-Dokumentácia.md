@@ -16,6 +16,8 @@ Celkový čas vývoja (priližne): ___14__ hodín
 
 ## 2. Zbierka Promptov
 
+Tu su prompty opisane mnou a na stranke Prompts su logy proptov ako ich robil claude aj s casom trvania.
+
 ### 1. Uvodny init na vytvorenie CLAUDE.md 
 Nástroj: **Claude Code**  
 Kontext: **Dokumentacia**  
